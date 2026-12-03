@@ -260,10 +260,6 @@ public class AiClient {
                 .put("role", "user")
                 .put("content", userText)));
 
-        if (temperature != null) {
-            postData.put("temperature", temperature);
-        }
-
         HttpRequest request = jsonPost("https://api.anthropic.com/v1/messages", postData)
                 .header("anthropic-version", "2023-06-01")
                 .header("x-api-key", apiToken)
